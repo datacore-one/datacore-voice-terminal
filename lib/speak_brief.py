@@ -56,7 +56,11 @@ from secret_http import urlopen as secret_urlopen
 from env_utils import parse_env_value
 from datetime import date, timedelta
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
+_datacore_dir = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(_datacore_dir / "lib"))
+_dev_lib = _datacore_dir / "modules" / "dev" / "lib"
+if _dev_lib.is_dir() and str(_dev_lib) not in sys.path:
+    sys.path.insert(0, str(_dev_lib))
 from process_run import run as run_process
 from text_model import claude_text_command
 

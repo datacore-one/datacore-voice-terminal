@@ -28,7 +28,9 @@ import threading
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
+for _d in (Path(__file__).resolve().parents[2] / "dev" / "lib", Path(__file__).resolve().parents[3] / "lib"):
+    if _d.is_dir() and str(_d) not in sys.path:
+        sys.path.insert(0, str(_d))
 from secret_http import urlopen as secret_urlopen
 from env_utils import parse_env_value
 from http_utils import BoundedHTTPServer, bearer_matches, read_body, RequestError
